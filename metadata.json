@@ -1,0 +1,6 @@
+{
+  "name": "Winged — Personal Styling by Dhara",
+  "description": "Book 1:1 online personal styling, color analysis, body & face shape analysis, wardrobe audit, and personal shopping consultations with Dhara.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

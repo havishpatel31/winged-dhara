@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Online Consultation — Winged (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="55bb378daf1e5ae3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blush': '#E896A4',
+        'blush-pastel': '#FFECEE',
+        'sage-pastel': '#D1E8D8',
+        'lavender-pastel': '#F1DCF3',
+        'light-primary': '#6F263B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8C3D52',
+        'light-on-primary-container': '#FFBBC9',
+        'light-secondary': '#4E6357',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CEE5D5',
+        'light-on-secondary-container': '#53675B',
+        'light-tertiary': '#493B4D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#615265',
+        'light-on-tertiary-container': '#DBC7DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F8',
+        'light-on-background': '#201A1C',
+        'light-surface': '#FFF8F8',
+        'light-surface-dim': '#E4D7D9',
+        'light-surface-bright': '#FFF8F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FEF0F2',
+        'light-surface-container': '#F8EBED',
+        'light-surface-container-high': '#F2E5E7',
+        'light-surface-container-highest': '#EDDFE1',
+        'light-on-surface': '#201A1C',
+        'light-surface-variant': '#F5DCE0',
+        'light-on-surface-variant': '#534245',
+        'light-outline': '#867275',
+        'light-outline-variant': '#D8C1C4',
+        'light-inverse-surface': '#362E30',
+        'light-inverse-on-surface': '#FBEDF0',
+        'light-inverse-primary': '#FFB1C1',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB1C1',
+        'dark-on-primary': '#5B162C',
+        'dark-primary-container': '#8C3D52',
+        'dark-on-primary-container': '#FFBBC9',
+        'dark-secondary': '#B5CCBD',
+        'dark-on-secondary': '#21342A',
+        'dark-secondary-container': '#3C5044',
+        'dark-on-secondary-container': '#ABC1B2',
+        'dark-tertiary': '#D4C0D7',
+        'dark-on-tertiary': '#392C3D',
+        'dark-tertiary-container': '#615265',
+        'dark-on-tertiary-container': '#DBC7DE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#181213',
+        'dark-on-background': '#EDDFE1',
+        'dark-surface': '#181213',
+        'dark-surface-dim': '#181213',
+        'dark-surface-bright': '#3F3739',
+        'dark-surface-container-lowest': '#120D0E',
+        'dark-surface-container-low': '#201A1C',
+        'dark-surface-container': '#251E20',
+        'dark-surface-container-high': '#2F282A',
+        'dark-surface-container-highest': '#3A3335',
+        'dark-on-surface': '#EDDFE1',
+        'dark-surface-variant': '#534245',
+        'dark-on-surface-variant': '#D8C1C4',
+        'dark-outline': '#A18B8F',
+        'dark-outline-variant': '#534245',
+        'dark-inverse-surface': '#EDDFE1',
+        'dark-inverse-on-surface': '#362E30',
+        'dark-inverse-primary': '#954459',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Mobile Task Flow Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="px-5 py-3 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <a href="../winged-landing-mobile/WingedLandingMobile.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Winged home" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEZhuKq2Zajrdyr1B6c6yga2WntoG1K4zKHFa_dfLhPJC7xDaGFFJtpwKcAJ9yqoMaLTX3Lcmvu7xPDHXfrRyOGjUcWKeM5MKIjOyuqeMlBoYC7yY0efIeThrTOPF2ypswMGMKRgKwXeg2gHH4xPtb49NaHf-pARTowMpAp6dXZPJtln_NXHsK7i2bcFR4u543Ma64v0_HRmTyybYuVtFTFAdkDMHA7rJpo330JNGwSeg4QiErGG2RVzbo" alt="Winged logo" class="h-9 w-auto object-contain rounded-sm" data-stitch-original-src="7465c4ae6327db42===../../uploads/7a255f07-5e28-4ffc-9651-faa9153736c6-e02d43.webp">
+        </div>
+
+        <span class="inline-flex items-center gap-1 rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+          Online · ₹3,000
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-5 py-6 flex flex-col gap-gutter-lg">
+      <div id="mobile-booking-form" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+            Book your online session with Dhara
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            60-minute 1:1 Google Meet consultation. Pick your focus areas and preferred IST slot.
+          </p>
+        </div>
+
+        <!-- Step 1: Focus Areas -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+            1. What should we focus on?
+          </h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" data-focus="Color Analysis" aria-pressed="true" class="m-focus-card text-left rounded-lg bg-blush-pastel border-2 border-light-primary p-3.5 flex items-center justify-between gap-gutter-sm">
+              <div>
+                <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Color Analysis</div>
+                <div class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Undertone &amp; personal palette</div>
+              </div>
+              <span class="material-symbols-outlined text-light-primary text-title-lg shrink-0" aria-hidden="true">check_circle</span>
+            </button>
+
+            <button type="button" data-focus="Body &amp; Face Shape" aria-pressed="false" class="m-focus-card text-left rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex items-center justify-between gap-gutter-sm">
+              <div>
+                <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Body &amp; Face Shape</div>
+                <div class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Silhouettes, cuts &amp; hairstyles</div>
+              </div>
+              <span class="material-symbols-outlined text-light-on-surface-variant text-title-lg shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+
+            <button type="button" data-focus="Wardrobe Audit" aria-pressed="false" class="m-focus-card text-left rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex items-center justify-between gap-gutter-sm">
+              <div>
+                <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Wardrobe Audit</div>
+                <div class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Closet declutter &amp; outfit pairings</div>
+              </div>
+              <span class="material-symbols-outlined text-light-on-surface-variant text-title-lg shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+
+            <button type="button" data-focus="Personal Shopping" aria-pressed="false" class="m-focus-card text-left rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex items-center justify-between gap-gutter-sm">
+              <div>
+                <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Personal Shopping</div>
+                <div class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Curated store &amp; online picks</div>
+              </div>
+              <span class="material-symbols-outlined text-light-on-surface-variant text-title-lg shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Step 2: Date & Time -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+            2. Pick a date &amp; time (IST)
+          </h2>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" data-date="Thu, 18 Dec" aria-pressed="true" class="m-date-chip rounded-full bg-light-primary text-light-on-primary px-3.5 py-2 font-label text-label-sm">
+              <span data-design-text-token="label-sm">Thu, 18 Dec</span>
+            </button>
+            <button type="button" data-date="Fri, 19 Dec" aria-pressed="false" class="m-date-chip rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-3.5 py-2 font-label text-label-sm">
+              <span data-design-text-token="label-sm">Fri, 19 Dec</span>
+            </button>
+            <button type="button" data-date="Sat, 20 Dec" aria-pressed="false" class="m-date-chip rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-3.5 py-2 font-label text-label-sm">
+              <span data-design-text-token="label-sm">Sat, 20 Dec</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" data-time="11:00 AM" aria-pressed="false" class="m-time-chip rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-3.5 py-2 font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">11:00 AM</span>
+            </button>
+            <button type="button" data-time="2:00 PM" aria-pressed="true" class="m-time-chip rounded-full bg-light-primary text-light-on-primary px-3.5 py-2 font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2:00 PM</span>
+            </button>
+            <button type="button" data-time="4:30 PM" aria-pressed="false" class="m-time-chip rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-3.5 py-2 font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">4:30 PM</span>
+            </button>
+            <button type="button" data-time="7:00 PM" aria-pressed="false" class="m-time-chip rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-3.5 py-2 font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">7:00 PM</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Step 3: Details -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+            3. Your details
+          </h2>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Full name</span>
+            <input type="text" placeholder="Rohan Kulkarni" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Email address</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-light-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">mail</span>
+              <input type="email" placeholder="rohan@example.com" inputmode="email" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-11 pr-4 py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </label>
+        </section>
+
+        <!-- Mobile Summary & Confirm -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrACMU1k1rdvweK5LGorUXz6aYSfHgfM6JwSb6fKfbXwvSLZ-n0wD_39CM3iYZYUVTaEvDqbDVkiPT0oqwv2SEQ5AbA4Gv5ouvotn6HHObTLmdaz6dHbseSATwwpXu4U_sFHxDEghJwwP1jkmelGZ6vSHhS687GRGoWwdS4_LFE2yp45lOjfTdkgyEMHM0nk4CY0znScA6kprWQpIO4zJmHfR8GpZ0-kFou6YtPMlmIEyCGFIu-MmSf7" alt="Dhara" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="a7bc8cbda0351e1e===../../images/stylist_dhara.jpg">
+              <div>
+                <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Session with Dhara</div>
+                <div id="m-summary-datetime" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Thu, 18 Dec · 2:00 PM IST</div>
+              </div>
+            </div>
+            <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">₹3,000</span>
+          </header>
+
+          <footer>
+            <button id="m-confirm-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-6 py-3.5 font-label text-label-lg tabular-nums">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg">Confirm &amp; Pay ₹3,000</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Mobile Confirmation State -->
+      <section id="m-booking-confirmed" hidden class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-sage-pastel text-light-secondary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">event_available</span>
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">
+          Session booked with Dhara
+        </h2>
+        <p id="m-confirmed-details" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Your Google Meet link has been sent for Thu, 18 Dec · 2:00 PM IST.
+        </p>
+        <span class="font-mono text-mono-sm text-light-primary bg-blush-pastel px-4 py-1.5 rounded-full tabular-nums" data-design-text-token="mono-sm">
+          REF: WNG-3000-IST
+        </span>
+        <a href="../winged-landing-mobile/WingedLandingMobile.html" class="w-full inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-6 py-3 font-label text-label-lg">
+          <span data-design-text-token="label-lg">Back to Winged</span>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var selectedDate = 'Thu, 18 Dec';
+      var selectedTime = '2:00 PM';
+      var mSummaryDatetime = document.getElementById('m-summary-datetime');
+
+      function updateMobileSummary() {
+        mSummaryDatetime.textContent = selectedDate + ' · ' + selectedTime + ' IST';
+      }
+
+      document.querySelectorAll('.m-focus-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var pressed = card.getAttribute('aria-pressed') === 'true';
+          var icon = card.querySelector('.material-symbols-outlined');
+          if (pressed) {
+            card.setAttribute('aria-pressed', 'false');
+            card.className = 'm-focus-card text-left rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex items-center justify-between gap-gutter-sm';
+            icon.textContent = 'radio_button_unchecked';
+            icon.className = 'material-symbols-outlined text-light-on-surface-variant text-title-lg shrink-0';
+          } else {
+            card.setAttribute('aria-pressed', 'true');
+            card.className = 'm-focus-card text-left rounded-lg bg-blush-pastel border-2 border-light-primary p-3.5 flex items-center justify-between gap-gutter-sm';
+            icon.textContent = 'check_circle';
+            icon.className = 'material-symbols-outlined text-light-primary text-title-lg shrink-0';
+          }
+        });
+      });
+
+      document.querySelectorAll('.m-date-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedDate = btn.getAttribute('data-date');
+          document.querySelectorAll('.m-date-chip').forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'm-date-chip rounded-full bg-light-primary text-light-on-primary px-3.5 py-2 font-label text-label-sm'
+              : 'm-date-chip rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-3.5 py-2 font-label text-label-sm';
+          });
+          updateMobileSummary();
+        });
+      });
+
+      document.querySelectorAll('.m-time-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedTime = btn.getAttribute('data-time');
+          document.querySelectorAll('.m-time-chip').forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'm-time-chip rounded-full bg-light-primary text-light-on-primary px-3.5 py-2 font-label text-label-sm tabular-nums'
+              : 'm-time-chip rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-3.5 py-2 font-label text-label-sm tabular-nums';
+          });
+          updateMobileSummary();
+        });
+      });
+
+      document.getElementById('m-confirm-btn').addEventListener('click', function () {
+        document.getElementById('mobile-booking-form').hidden = true;
+        document.getElementById('m-booking-confirmed').hidden = false;
+        document.getElementById('m-confirmed-details').textContent =
+          'Your Google Meet link has been sent for ' + selectedDate + ' · ' + selectedTime + ' IST.';
+      });
+    })();
+  </script>
+
+
+</body></html>

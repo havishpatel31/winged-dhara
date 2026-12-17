@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winged — Personal Styling by Dhara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="55bb378daf1e5ae3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blush': '#E896A4',
+        'blush-pastel': '#FFECEE',
+        'sage-pastel': '#D1E8D8',
+        'lavender-pastel': '#F1DCF3',
+        'light-primary': '#6F263B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8C3D52',
+        'light-on-primary-container': '#FFBBC9',
+        'light-secondary': '#4E6357',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CEE5D5',
+        'light-on-secondary-container': '#53675B',
+        'light-tertiary': '#493B4D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#615265',
+        'light-on-tertiary-container': '#DBC7DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F8',
+        'light-on-background': '#201A1C',
+        'light-surface': '#FFF8F8',
+        'light-surface-dim': '#E4D7D9',
+        'light-surface-bright': '#FFF8F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FEF0F2',
+        'light-surface-container': '#F8EBED',
+        'light-surface-container-high': '#F2E5E7',
+        'light-surface-container-highest': '#EDDFE1',
+        'light-on-surface': '#201A1C',
+        'light-surface-variant': '#F5DCE0',
+        'light-on-surface-variant': '#534245',
+        'light-outline': '#867275',
+        'light-outline-variant': '#D8C1C4',
+        'light-inverse-surface': '#362E30',
+        'light-inverse-on-surface': '#FBEDF0',
+        'light-inverse-primary': '#FFB1C1',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB1C1',
+        'dark-on-primary': '#5B162C',
+        'dark-primary-container': '#8C3D52',
+        'dark-on-primary-container': '#FFBBC9',
+        'dark-secondary': '#B5CCBD',
+        'dark-on-secondary': '#21342A',
+        'dark-secondary-container': '#3C5044',
+        'dark-on-secondary-container': '#ABC1B2',
+        'dark-tertiary': '#D4C0D7',
+        'dark-on-tertiary': '#392C3D',
+        'dark-tertiary-container': '#615265',
+        'dark-on-tertiary-container': '#DBC7DE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#181213',
+        'dark-on-background': '#EDDFE1',
+        'dark-surface': '#181213',
+        'dark-surface-dim': '#181213',
+        'dark-surface-bright': '#3F3739',
+        'dark-surface-container-lowest': '#120D0E',
+        'dark-surface-container-low': '#201A1C',
+        'dark-surface-container': '#251E20',
+        'dark-surface-container-high': '#2F282A',
+        'dark-surface-container-highest': '#3A3335',
+        'dark-on-surface': '#EDDFE1',
+        'dark-surface-variant': '#534245',
+        'dark-on-surface-variant': '#D8C1C4',
+        'dark-outline': '#A18B8F',
+        'dark-outline-variant': '#534245',
+        'dark-inverse-surface': '#EDDFE1',
+        'dark-inverse-on-surface': '#362E30',
+        'dark-inverse-primary': '#954459',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Site Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0" aria-label="Winged Home">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEZhuKq2Zajrdyr1B6c6yga2WntoG1K4zKHFa_dfLhPJC7xDaGFFJtpwKcAJ9yqoMaLTX3Lcmvu7xPDHXfrRyOGjUcWKeM5MKIjOyuqeMlBoYC7yY0efIeThrTOPF2ypswMGMKRgKwXeg2gHH4xPtb49NaHf-pARTowMpAp6dXZPJtln_NXHsK7i2bcFR4u543Ma64v0_HRmTyybYuVtFTFAdkDMHA7rJpo330JNGwSeg4QiErGG2RVzbo" alt="Winged logo" class="h-12 w-auto object-contain rounded-sm" data-stitch-original-src="7465c4ae6327db42===/uploads/7a255f07-5e28-4ffc-9651-faa9153736c6-e02d43.webp">
+        </a>
+
+        <nav class="flex items-center gap-gutter-lg" aria-label="Primary">
+          <a href="#services" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Services</span>
+          </a>
+          <a href="#about-dhara" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">About Dhara</span>
+          </a>
+          <a href="#how-it-works" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">How It Works</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <!-- COMPONENT: button-primary -->
+          <a href="../winged-booking-desktop/WingedBookingDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary tabular-nums">
+            <span data-design-text-token="label-lg">Book Consultation — ₹3,000</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Hero Section -->
+      <section class="max-w-6xl mx-auto px-gutter-xl py-section">
+        <div class="grid grid-cols-12 gap-gutter-xl items-center">
+          <div class="col-span-6 flex flex-col items-start gap-gutter-lg">
+            <!-- COMPONENT: chip-with-icon -->
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-4 py-2 font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">videocam</span>
+              <span data-design-text-token="label-sm">Online Personal Styling · All Genders</span>
+            </span>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">Personal style, tailored to your life.</h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Work 1:1 online with Dhara to discover your best colors, flattering silhouettes, and an intentional wardrobe you feel confident wearing every day.</p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="../winged-booking-desktop/WingedBookingDesktop.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary tabular-nums">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+                <span data-design-text-token="label-lg">Book Online Session — ₹3,000</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#services" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-6 py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg">Explore Services</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-6">
+            <div class="rounded-xl bg-blush-pastel p-gutter-md border border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnifwQ-1-JEfsGiUMLb-V6J8j4Gc84Sk4e9tnKkdk865t-9hj3b1KnWR4xU3hHzDpxwKB6-XoeMee5Y-COZDQF35I_MfX06STwTC3Mbf5JRDsDNuO7yj3NEyVBvK34HbTs6wtxzRy4cfxC8c_F6d_6XeBwoFXWoq1QWWp4k5ZuMfQg2cFF38zECouyKxEpdKi1TClBlyre3FLHQSJEc7dA09jSfBMxF-rqdhCdr4KWe9Tjz71K3lhVJwNnY2HBaQ" alt="Curated gender-neutral linen wardrobe and pastel fabric swatches in Dhara&#39;s studio" class="w-full h-96 object-cover rounded-lg" data-stitch-original-src="158f9a0e9f0a86b2===../../images/hero_styling_flatlay.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="services" class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+        <div class="max-w-6xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm max-w-prose">
+              <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Four pillars of your personal style
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                Every online consultation covers the areas you need most — whether you are refreshing a work wardrobe, dressing for an occasion, or starting from scratch.
+              </p>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">
+              60 MIN VIDEO · ₹3,000
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Service 1: Color Analysis -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-blush-pastel border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Color Analysis</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Undertone &amp; Shade Mapping</p>
+                </div>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">palette</span>
+                </span>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Finding out which specific color palette and shades match your skin undertone — so clothing, accessories, and grooming naturally brighten your complexion.
+                </p>
+              </div>
+            </article>
+
+            <!-- Service 2: Body & Face Shape Analysis -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-sage-pastel border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Body &amp; Face Shape Analysis</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Proportions, Cuts &amp; Grooming</p>
+                </div>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-secondary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">accessibility_new</span>
+                </span>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Identifying silhouettes, cuts, necklines, eyewear, and hairstyles that flatter your build and proportions across casual, formal, and ethnic wear.
+                </p>
+              </div>
+            </article>
+
+            <!-- Service 3: Wardrobe Audit / Decluttering -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-lavender-pastel border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Wardrobe Audit / Decluttering</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Closet Curation &amp; Outfits</p>
+                </div>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-tertiary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">checkroom</span>
+                </span>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Sorting through your existing closet together to keep what works, suggest tailoring tweaks, and build effortless mix-and-match outfits.
+                </p>
+              </div>
+            </article>
+
+            <!-- Service 4: Personal Shopping -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Personal Shopping</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Intentional Store &amp; Online Picks</p>
+                </div>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blush-pastel text-light-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+                </span>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Guiding you through local boutiques or curated online stores with direct links and a focused shopping list tailored to your budget and career needs.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meet Dhara Section -->
+      <section id="about-dhara" class="max-w-6xl mx-auto px-gutter-xl py-section">
+        <div class="grid grid-cols-12 gap-gutter-xl items-center">
+          <div class="col-span-5">
+            <div class="rounded-xl bg-light-surface-container p-gutter-md border border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYzK_vrmZmxrEArorPYRk_BXzF0PGzfojNHby4mddol8JZ2CFUUHFrCYX7Cr9YDl1LvVj6MYku1Lu-IZ91eOWd2QJ9t0vjSw7rONpIqOOrhsKVhkGG-9x15HdpLFpR0SNcf2ZxUvvil1oGdQ-eL4gv30i40vBbBRpnSL7FvvxLfBK6urRfN7RmH0epJghfN2au4ZSkbH4lKXG1v2ss24Htz7zC2v9ukJxKiGEUxPrTT6HR8wZwh6FX0SNA" alt="Dhara, Personal Stylist and Image Consultant at Winged" class="w-full h-96 object-cover rounded-lg" data-stitch-original-src="c95c99e3d74a1ab0===/uploads/img-20260513-wa0002-c5f026.jpg">
+            </div>
+          </div>
+
+          <div class="col-span-7 flex flex-col items-start gap-gutter-md">
+            <span class="inline-flex items-center rounded-full bg-blush-pastel text-light-primary px-4 py-1.5 font-label text-label-sm" data-design-text-token="label-sm">
+              Your Fashion &amp; Image Consultant
+            </span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Meet Dhara, founder of Winged
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              As a personal stylist and image consultant, Dhara works closely with clients across all genders to align how they dress with their personality, body type, and career goals — from outfits and accessories to personal grooming and hairstyles.
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Rather than chasing fleeting trends, every consultation starts by understanding your real wardrobe and lifestyle so getting dressed feels calm, clear, and unmistakably yours.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works + Consultation Pricing -->
+      <section id="how-it-works" class="bg-light-surface-container border-t border-light-outline-variant py-section">
+        <div class="max-w-6xl mx-auto px-gutter-xl grid grid-cols-12 gap-gutter-xl items-start">
+          <div class="col-span-7 flex flex-col gap-gutter-lg">
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              How your online consultation works
+            </h2>
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-light-primary text-title-lg mt-0.5" aria-hidden="true">edit_note</span>
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">1. Pick your focus &amp; time</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Select your priority areas — color, silhouette, closet audit, or shopping — and reserve a 60-minute video slot.</p>
+                </div>
+              </div>
+              <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-light-secondary text-title-lg mt-0.5" aria-hidden="true">video_chat</span>
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">2. Live 1:1 session with Dhara</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Meet online via Google Meet for undertone assessment, live closet review, and tailored outfit recommendations.</p>
+                </div>
+              </div>
+              <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-light-tertiary text-title-lg mt-0.5" aria-hidden="true">auto_awesome</span>
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">3. Your personal style guide</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Walk away with your custom color swatch palette, flattering cut notes, and curated shopping links.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-5">
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              
+              <header class="flex items-baseline justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Online Consultation</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">60-minute 1:1 video session</p>
+                </div>
+                <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">₹3,000</span>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Includes personalized color &amp; silhouette guidance, wardrobe review, and a follow-up summary with curated shopping picks.
+                </p>
+              </div>
+              <footer class="pt-2">
+                <a href="../winged-booking-desktop/WingedBookingDesktop.html" class="w-full inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container tabular-nums">
+                  <span data-design-text-token="label-lg">Book Online Session — ₹3,000</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Winged · Online Personal Styling by Dhara
+        </span>
+        
+      </div>
+    </footer>
+  </div>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
