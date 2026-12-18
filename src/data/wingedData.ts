@@ -253,6 +253,13 @@ export function isTimeWithinIstWindow(time24: string): boolean {
   return mins >= MIN_IST_MINUTES && mins <= MAX_IST_MINUTES;
 }
 
+export function doesTimeOverlapOneHour(time24A: string, time24B: string): boolean {
+  const minsA = parseTimeToMinutes(time24A);
+  const minsB = parseTimeToMinutes(time24B);
+  if (minsA === null || minsB === null) return false;
+  return Math.abs(minsA - minsB) < 60;
+}
+
 export function getDatePresetOptions(today: Date) {
   return [1, 2, 3, 7].map((offset) => {
     const dt = addDays(today, offset);

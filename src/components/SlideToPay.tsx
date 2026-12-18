@@ -6,6 +6,7 @@ interface SlideToPayProps {
   locked: boolean;
   lockReason: string | null;
   lockTone?: 'error' | 'neutral';
+  resetKey?: number;
   onComplete: () => void;
 }
 
@@ -15,6 +16,7 @@ export function SlideToPay({
   locked,
   lockReason,
   lockTone = 'neutral',
+  resetKey = 0,
   onComplete,
 }: SlideToPayProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -28,12 +30,12 @@ export function SlideToPay({
   const TRACK_PADDING = 4;
 
   useEffect(() => {
-    if (locked) {
+    if (locked || resetKey > 0) {
       setDragging(false);
       setProgress(0);
       setCompleted(false);
     }
-  }, [locked]);
+  }, [locked, resetKey]);
 
   const computeMaxTravel = () => {
     if (!trackRef.current) return 200;

@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CONSULTATION_FEE,
   ConsultationLanguage,
@@ -13,6 +13,7 @@ import {
   WardrobePreference,
   addDays,
   addOneMonth,
+  doesTimeOverlapOneHour,
   formatDisplayDate,
   formatIsoDate,
   formatTime12hIst,
@@ -23,10 +24,14 @@ import {
 import { ResilientImage } from './ResilientImage';
 import { SlideToPay } from './SlideToPay';
 
+const DHARA_EMAIL = 'dharathakker9@gmail.com';
+
 export interface BookingConfirmation {
   referenceId: string;
   focusAreas: FocusOption[];
+  dateIso?: string;
   date: string;
+  time24?: string;
   time: string;
   language: ConsultationLanguage;
   wardrobe: WardrobePreference;
@@ -35,6 +40,17 @@ export interface BookingConfirmation {
   goals: string;
   selfieVerified?: boolean;
   selfieFileName?: string;
+  recipientEmail?: string;
+  dispatchedVia?: 'resend' | 'logged';
+  bookedAt: string;
+}
+
+interface PublicBookedSlot {
+  slotKey: string;
+  dateIso: string;
+  date: string;
+  time24: string;
+  time: string;
   bookedAt: string;
 }
 
@@ -46,29 +62,9 @@ interface BookingPageProps {
   onResetConfirmation: () => void;
 }
 
-type SelfieStatus =
-  | 'idle'
-  | 'checking'
-  | 'verified'
-  | 'poor_lighting'
-  | 'not_selfie'
-  | 'inappropriate'
-  | 'error';
-
-interface VerifySelfieResponse {
-  is_inappropriate?: boolean;
-  is_selfie_portrait?: boolean;
-  has_good_lighting?: boolean;
-  lighting_score?: string;
-  reason?: string;
-  reported?: boolean;
-  incidentId?: string;
-  error?: string;
-}
+type SelfieStatus = 'idle' | 'processing' | 'verified' | 'error';
 
 async function prepareSelfiePayload(file: File): Promise<{
-  base64: string;
-  mimeType: 'image/jpeg' | 'image/png' | 'image/webp';
   previewUrl: string;
 }> {
   return new Promise((resolve, reject) => {
@@ -77,34 +73,58 @@ async function prepareSelfiePayload(file: File): Promise<{
     reader.onload = () => {
       const dataUrl = reader.result as string;
       const img = new Image();
-      img.onerror = () => reject(new Error('Invalid image file.'));
+      img.onerror = () => reject(new Error('Invalid or unreadable image file.'));
       img.onload = () => {
-        const maxDim = 1024;
-        let { width, height } = img;
-        if (width > maxDim || height > maxDim) {
-          const ratio = Math.min(maxDim / width, maxDim / height);
-          width = Math.round(width * ratio);
-          height = Math.round(height * ratio);
-        }
+        try {
+          const maxDim = 900;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            const ratio = Math.min(maxDim / width, maxDim / height);
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+          }
 
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) {
-          reject(new Error('Unable to process image in browser.'));
-          return;
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve({ previewUrl: dataUrl });
+            return;
+          }
+          ctx.drawImage(img, 0, 0, width, height);
+          const resizedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          resolve({ previewUrl: resizedDataUrl });
+        } catch {
+          resolve({ previewUrl: dataUrl });
         }
-        ctx.drawImage(img, 0, 0, width, height);
-        const outputMime = 'image/jpeg';
-        const resizedDataUrl = canvas.toDataURL(outputMime, 0.88);
-        const base64 = resizedDataUrl.split(',')[1] || '';
-        resolve({ base64, mimeType: outputMime, previewUrl: resizedDataUrl });
       };
       img.src = dataUrl;
     };
     reader.readAsDataURL(file);
   });
+}
+
+function buildMailtoHref(conf: BookingConfirmation): string {
+  const subject = `New Winged Consultation Booking: ${conf.fullName} (${conf.date} · ${conf.time})`;
+  const body = [
+    `Hello Dhara,`,
+    ``,
+    `A new 1:1 online consultation has been booked on Winged:`,
+    ``,
+    `Reference ID: ${conf.referenceId}`,
+    `Client Name: ${conf.fullName}`,
+    `Client Email: ${conf.email}`,
+    `Date & Time: ${conf.date} · ${conf.time}`,
+    `Consultation Language: ${conf.language}`,
+    `Focus Areas: ${conf.focusAreas.join(', ')}`,
+    `Wardrobe Preference: ${conf.wardrobe}`,
+    `Selfie Attached: ${conf.selfieFileName || 'Yes (attached in booking record)'}`,
+    `Goals / Notes: ${conf.goals || 'None provided'}`,
+    `Fee: ${CONSULTATION_FEE} (${EARLY_BIRD_LABEL} — ${ORIGINAL_FEE} waived)`,
+  ].join('\n');
+
+  return `mailto:${DHARA_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function BookingPage({
@@ -136,27 +156,79 @@ export function BookingPage({
   const [email, setEmail] = useState('');
   const [goals, setGoals] = useState('');
 
+  // Booked slots memory from server
+  const [bookedSlots, setBookedSlots] = useState<PublicBookedSlot[]>([]);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sliderResetKey, setSliderResetKey] = useState(0);
+  const [copiedDetails, setCopiedDetails] = useState(false);
+
   // Selfie state
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [selfieStatus, setSelfieStatus] = useState<SelfieStatus>('idle');
   const [selfieMessage, setSelfieMessage] = useState<string | null>(null);
   const [selfiePreview, setSelfiePreview] = useState<string | null>(null);
   const [selfieFileName, setSelfieFileName] = useState<string>('');
-  const [incidentId, setIncidentId] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const loadBookedSlots = async () => {
+      try {
+        const res = await fetch('/api/bookings');
+        if (!res.ok) return;
+        const data = (await res.json()) as { bookedSlots?: PublicBookedSlot[] };
+        if (active && Array.isArray(data.bookedSlots)) {
+          setBookedSlots(data.bookedSlots);
+          // If the default initial slot overlaps an already-booked 1-hour slot, move to the first available preset on that date
+          const defaultDateIso = formatIsoDate(addDays(getIstTodayDate(), 1));
+          const isInitialTaken = data.bookedSlots.some(
+            (s) => s.dateIso === defaultDateIso && doesTimeOverlapOneHour(s.time24, '14:00')
+          );
+          if (isInitialTaken) {
+            const firstOpen = TIME_PRESETS.find(
+              (preset) =>
+                !data.bookedSlots?.some(
+                  (s) =>
+                    s.dateIso === defaultDateIso &&
+                    doesTimeOverlapOneHour(s.time24, preset.value)
+                )
+            );
+            if (firstOpen) {
+              setSelectedTime24(firstOpen.value);
+            }
+          }
+        }
+      } catch {
+        // Non-blocking if offline
+      }
+    };
+    loadBookedSlots();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const bookedSlotMatch =
+    bookedSlots.find(
+      (s) => s.dateIso === selectedDateIso && doesTimeOverlapOneHour(s.time24, selectedTime24)
+    ) || null;
+  const slotsForSelectedDate = bookedSlots.filter((s) => s.dateIso === selectedDateIso);
 
   const isDateValid =
     Boolean(selectedDateIso) && selectedDateIso >= todayIso && selectedDateIso <= maxMonthIso;
   const isTimeValid = isTimeWithinIstWindow(selectedTime24);
+  const isSlotTaken = Boolean(bookedSlotMatch);
 
   const trimmedName = fullName.trim();
   const trimmedEmail = email.trim();
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const isNameValid = trimmedName.length > 0;
   const isEmailValid = emailRegex.test(trimmedEmail);
-  const isSelfieVerified = selfieStatus === 'verified';
+  const isSelfieAttached = selfieStatus === 'verified' && Boolean(selfiePreview);
 
-  const isScheduleRejected = !isTimeValid || !isDateValid;
-  const isSliderLocked = isScheduleRejected || !isSelfieVerified || !isNameValid || !isEmailValid;
+  const isScheduleRejected = !isTimeValid || !isDateValid || isSlotTaken;
+  const isSliderLocked =
+    isScheduleRejected || !isSelfieAttached || !isNameValid || !isEmailValid || isSubmitting;
 
   let lockReason: string | null = null;
   let lockTone: 'error' | 'neutral' = 'neutral';
@@ -167,21 +239,24 @@ export function BookingPage({
   } else if (!isTimeValid) {
     lockTone = 'error';
     lockReason = 'Locked: Choose an IST time between 8:00 AM and 10:00 PM.';
-  } else if (selfieStatus === 'inappropriate') {
+  } else if (bookedSlotMatch) {
     lockTone = 'error';
-    lockReason = 'Locked: Inappropriate image detected and reported to authorities.';
-  } else if (selfieStatus === 'poor_lighting' || selfieStatus === 'not_selfie' || selfieStatus === 'error') {
+    lockReason = 'Locked: Overlaps an already-booked 1-hour slot. Pick another time.';
+  } else if (selfieStatus === 'error') {
     lockTone = 'error';
-    lockReason = 'Locked: Attach a clear, well-lit selfie above to unlock swipe.';
-  } else if (!isSelfieVerified) {
+    lockReason = 'Locked: Please attach a valid selfie photo above.';
+  } else if (!isSelfieAttached) {
     lockTone = 'neutral';
     lockReason =
-      selfieStatus === 'checking'
-        ? 'Checking selfie lighting & safety…'
+      selfieStatus === 'processing'
+        ? 'Preparing selfie preview…'
         : 'Attach a selfie in good lighting above to unlock swipe.';
   } else if (!isNameValid || !isEmailValid) {
     lockTone = 'neutral';
     lockReason = 'Enter your full name and valid email above to unlock swipe.';
+  } else if (isSubmitting) {
+    lockTone = 'neutral';
+    lockReason = `Sending booking details to ${DHARA_EMAIL}…`;
   }
 
   const toggleFocus = (focus: FocusOption) => {
@@ -198,84 +273,29 @@ export function BookingPage({
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    if (!file.type.startsWith('image/')) {
       setSelfieStatus('error');
       setSelfiePreview(null);
-      setIncidentId(null);
-      setSelfieMessage('Unsupported file type. Please attach a JPEG, PNG, or WebP selfie.');
+      setSelfieMessage('Please select an image file (JPEG, PNG, or WebP).');
       return;
     }
 
-    setSelfieStatus('checking');
-    setSelfieMessage('Checking lighting quality and image safety…');
-    setIncidentId(null);
+    setSelfieStatus('processing');
     setSelfieFileName(file.name);
+    setSelfieMessage('Preparing your selfie…');
 
     try {
       const payload = await prepareSelfiePayload(file);
-
-      const response = await fetch('/api/verify-selfie', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          imageBase64: payload.base64,
-          mimeType: payload.mimeType,
-        }),
-      });
-
-      const data = (await response.json()) as VerifySelfieResponse;
-
-      if (!response.ok || data.error) {
-        setSelfieStatus('error');
-        setSelfiePreview(null);
-        setSelfieMessage(data.error || 'Could not verify the selfie. Please try again.');
-        return;
-      }
-
-      if (data.is_inappropriate) {
-        setSelfieStatus('inappropriate');
-        setSelfiePreview(null);
-        setIncidentId(data.incidentId || `REP-${Date.now().toString(36).toUpperCase()}`);
-        setSelfieMessage(
-          data.reason ||
-            'Inappropriate content detected. This upload has been blocked and reported to the authorities.'
-        );
-        if (fileInputRef.current) {
-          fileInputRef.current.value = '';
-        }
-        return;
-      }
-
-      if (!data.is_selfie_portrait) {
-        setSelfieStatus('not_selfie');
-        setSelfiePreview(null);
-        setSelfieMessage(
-          data.reason ||
-            'No clear face detected. Please upload a front-facing selfie where your face is clearly visible.'
-        );
-        return;
-      }
-
-      if (!data.has_good_lighting) {
-        setSelfieStatus('poor_lighting');
-        setSelfiePreview(payload.previewUrl);
-        setSelfieMessage(
-          data.reason ||
-            'Lighting looks too dim or uneven for undertone analysis. Please retake your selfie in bright, natural light.'
-        );
-        return;
-      }
-
       setSelfieStatus('verified');
       setSelfiePreview(payload.previewUrl);
       setSelfieMessage(
-        data.reason || 'Good lighting verified. Your selfie is ready for Dhara’s undertone & styling prep.'
+        `Selfie attached (${file.name}). Your photo will be sent to Dhara (${DHARA_EMAIL}) with your booking.`
       );
     } catch (err) {
       setSelfieStatus('error');
       setSelfiePreview(null);
       setSelfieMessage(
-        err instanceof Error ? err.message : 'Unable to verify selfie right now. Please try again.'
+        err instanceof Error ? err.message : 'Unable to read that image file. Please try another image.'
       );
     }
   };
@@ -285,33 +305,87 @@ export function BookingPage({
     setSelfieMessage(null);
     setSelfiePreview(null);
     setSelfieFileName('');
-    setIncidentId(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
   };
 
-  const handleConfirm = () => {
+  const handleConfirm = async () => {
     if (isSliderLocked) return;
 
-    const randomDigits = Math.floor(1000 + Math.random() * 9000);
-    const confirmation: BookingConfirmation = {
-      referenceId: `WNG-${randomDigits}-IST`,
-      focusAreas: selectedFocus,
-      date: formatDisplayDate(selectedDateIso),
-      time: formatTime12hIst(selectedTime24),
-      language: selectedLanguage,
-      wardrobe: selectedWardrobe,
-      fullName: trimmedName,
-      email: trimmedEmail,
-      goals: goals.trim(),
-      selfieVerified: true,
-      selfieFileName,
-      bookedAt: new Date().toISOString(),
-    };
+    setSubmitError(null);
+    setIsSubmitting(true);
 
-    onBookingConfirmed(confirmation);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const displayDate = formatDisplayDate(selectedDateIso);
+    const displayTime = formatTime12hIst(selectedTime24);
+
+    try {
+      const res = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          focusAreas: selectedFocus,
+          dateIso: selectedDateIso,
+          date: displayDate,
+          time24: selectedTime24,
+          time: displayTime,
+          language: selectedLanguage,
+          wardrobe: selectedWardrobe,
+          fullName: trimmedName,
+          email: trimmedEmail,
+          goals: goals.trim(),
+          selfieFileName: selfieFileName || 'selfie.jpg',
+          selfieDataUrl: selfiePreview || undefined,
+        }),
+      });
+
+      const data = (await res.json()) as {
+        booking?: BookingConfirmation;
+        bookedSlots?: PublicBookedSlot[];
+        error?: string;
+      };
+
+      if (Array.isArray(data.bookedSlots)) {
+        setBookedSlots(data.bookedSlots);
+      }
+
+      if (!res.ok || !data.booking) {
+        setSubmitError(data.error || 'Could not complete your booking. Please try again.');
+        setSliderResetKey((k) => k + 1);
+        setIsSubmitting(false);
+        return;
+      }
+
+      onBookingConfirmed(data.booking);
+      setIsSubmitting(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      setSubmitError('Network error while saving your booking. Please try again.');
+      setSliderResetKey((k) => k + 1);
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleCopyBookingDetails = async (conf: BookingConfirmation) => {
+    const text = [
+      `Winged Consultation Booking (${conf.referenceId})`,
+      `To: ${DHARA_EMAIL}`,
+      `Client: ${conf.fullName} (${conf.email})`,
+      `Date & Time: ${conf.date} · ${conf.time}`,
+      `Language: ${conf.language}`,
+      `Focus: ${conf.focusAreas.join(', ')}`,
+      `Wardrobe: ${conf.wardrobe}`,
+      `Selfie: ${conf.selfieFileName || 'Attached'}`,
+      `Notes: ${conf.goals || 'None'}`,
+    ].join('\n');
+
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedDetails(true);
+      window.setTimeout(() => setCopiedDetails(false), 2500);
+    } catch {
+      setCopiedDetails(false);
+    }
   };
 
   const focusSummaryText = selectedFocus.length > 0 ? selectedFocus.join(', ') : 'General Styling';
@@ -393,19 +467,19 @@ export function BookingPage({
             </h1>
 
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              We have sent your Google Meet link and pre-session checklist to{' '}
-              <span className="font-medium text-light-on-surface">{existingConfirmation.email}</span> for{' '}
+              Your slot for{' '}
               <span className="font-medium text-light-on-surface tabular-nums">
                 {existingConfirmation.date} · {existingConfirmation.time}
               </span>{' '}
-              ({existingConfirmation.focusAreas.join(', ')}).
+              is now reserved for <span className="font-medium text-light-on-surface">{existingConfirmation.fullName}</span>. All booking details and your attached selfie have been recorded for{' '}
+              <span className="font-medium text-light-primary">{DHARA_EMAIL}</span>.
             </p>
 
             <div className="w-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md text-left flex flex-col gap-gutter-sm">
               <div className="flex items-start justify-between gap-gutter-sm">
                 <span className="font-label text-label-sm text-light-on-surface-variant">Client</span>
                 <span className="font-body text-body-md text-light-on-surface text-right">
-                  {existingConfirmation.fullName}
+                  {existingConfirmation.fullName} ({existingConfirmation.email})
                 </span>
               </div>
               <div className="flex items-start justify-between gap-gutter-sm">
@@ -430,10 +504,18 @@ export function BookingPage({
               </div>
               <div className="flex items-start justify-between gap-gutter-sm">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
-                  Lighting Selfie
+                  Selfie Attached
                 </span>
                 <span className="font-body text-body-md text-light-secondary text-right">
-                  Verified{existingConfirmation.selfieFileName ? ` (${existingConfirmation.selfieFileName})` : ''}
+                  Attached{existingConfirmation.selfieFileName ? ` (${existingConfirmation.selfieFileName})` : ''}
+                </span>
+              </div>
+              <div className="flex items-start justify-between gap-gutter-sm">
+                <span className="font-label text-label-sm text-light-on-surface-variant">
+                  Sent To
+                </span>
+                <span className="font-body text-body-md text-light-on-surface text-right">
+                  {DHARA_EMAIL}
                 </span>
               </div>
               <div className="flex items-start justify-between gap-gutter-sm">
@@ -457,9 +539,27 @@ export function BookingPage({
               )}
             </div>
 
-            <span className="font-mono text-mono-sm text-light-primary bg-blush-pastel px-4 py-2 rounded-full tabular-nums">
-              REF: {existingConfirmation.referenceId}
-            </span>
+            <div className="w-full flex flex-col sm:flex-row items-center justify-center gap-gutter-sm pt-1">
+              <a
+                href={buildMailtoHref(existingConfirmation)}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-full bg-light-secondary text-light-on-secondary px-5 py-2.5 font-label text-label-sm transition-colors duration-150 hover:opacity-90 whitespace-nowrap"
+              >
+                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  mail
+                </span>
+                <span>Email Details to {DHARA_EMAIL}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => handleCopyBookingDetails(existingConfirmation)}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-5 py-2.5 font-label text-label-sm transition-colors duration-150 hover:bg-light-surface-container-low whitespace-nowrap"
+              >
+                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  {copiedDetails ? 'check' : 'content_copy'}
+                </span>
+                <span>{copiedDetails ? 'Copied' : 'Copy Summary'}</span>
+              </button>
+            </div>
 
             <div className="w-full sm:w-auto flex flex-col sm:flex-row items-center justify-center gap-gutter-sm pt-2">
               <button
@@ -488,7 +588,7 @@ export function BookingPage({
                   Book your online session with Dhara
                 </h1>
                 <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  Choose the styling areas you want to focus on, pick a date (up to 1 month ahead) and an IST slot between 8:00 AM and 10:00 PM, select your preferred language, and attach a well-lit selfie.
+                  Choose the styling areas you want to focus on, pick an available date (up to 1 month ahead) and an IST slot between 8:00 AM and 10:00 PM, select your preferred language, and attach a well-lit selfie.
                 </p>
               </div>
 
@@ -615,7 +715,7 @@ export function BookingPage({
                         value={selectedTime24}
                         onChange={(e) => setSelectedTime24(e.target.value)}
                         className={`w-full rounded-md border px-4 py-2.5 font-body text-body-md text-light-on-surface bg-light-surface-container-lowest focus:outline-none focus:ring-1 tabular-nums ${
-                          isTimeValid
+                          isTimeValid && !isSlotTaken
                             ? 'border-light-outline-variant focus:border-light-primary focus:ring-light-primary'
                             : 'border-light-error focus:border-light-error focus:ring-light-error'
                         }`}
@@ -624,27 +724,63 @@ export function BookingPage({
                   </div>
                 </div>
 
-                {/* Quick Time Presets */}
+                {/* Quick Time Presets (marks already-booked slots unavailable) */}
                 <div className="flex flex-wrap gap-gutter-xs md:gap-gutter-sm">
                   {TIME_PRESETS.map((preset) => {
-                    const isActive = selectedTime24 === preset.value;
+                    const presetTaken = bookedSlots.find(
+                      (s) =>
+                        s.dateIso === selectedDateIso &&
+                        doesTimeOverlapOneHour(s.time24, preset.value)
+                    );
+                    const isActive = selectedTime24 === preset.value && !presetTaken;
                     return (
                       <button
                         key={preset.value}
                         type="button"
+                        disabled={Boolean(presetTaken)}
                         onClick={() => setSelectedTime24(preset.value)}
                         aria-pressed={isActive}
+                        title={
+                          presetTaken ? 'Already booked' : `Select ${preset.label}`
+                        }
                         className={`rounded-full px-3.5 md:px-4 py-2 font-label text-label-sm tabular-nums transition-colors duration-150 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary ${
-                          isActive
-                            ? 'bg-light-primary text-light-on-primary'
-                            : 'border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-blush-pastel'
+                          presetTaken
+                            ? 'border border-light-outline-variant bg-light-surface-container text-light-on-surface-variant/70 line-through cursor-not-allowed'
+                            : isActive
+                              ? 'bg-light-primary text-light-on-primary'
+                              : 'border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-blush-pastel'
                         }`}
                       >
                         {preset.label}
+                        {presetTaken ? ` · Booked` : ''}
                       </button>
                     );
                   })}
                 </div>
+
+                {/* Reserved / Already Booked Slots Ledger */}
+                {bookedSlots.length > 0 && (
+                  <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant px-4 py-3 flex flex-col gap-1.5">
+                    <span className="font-label text-label-sm text-light-on-surface">
+                      {slotsForSelectedDate.length > 0
+                        ? `Already booked on ${displayDate} (unavailable):`
+                        : 'Already booked slots (unavailable):'}
+                    </span>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1">
+                      {(slotsForSelectedDate.length > 0 ? slotsForSelectedDate : bookedSlots).map(
+                        (slot) => (
+                          <span
+                            key={slot.slotKey}
+                            className="font-body text-body-md text-light-on-surface-variant tabular-nums"
+                          >
+                            {slot.date} · {slot.time} —{' '}
+                            <span className="font-medium text-light-on-surface">Booked</span>
+                          </span>
+                        )
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 {/* Red Auto-Rejection Messages */}
                 {!isDateValid && (
@@ -672,6 +808,20 @@ export function BookingPage({
                     </span>
                     <span>
                       Booking rejected: Selected time ({displayTime || 'invalid'}) is outside Dhara&apos;s consultation hours (8:00 AM – 10:00 PM IST). Payment swipe is locked until you select an IST time between 8:00 AM and 10:00 PM.
+                    </span>
+                  </div>
+                )}
+
+                {isDateValid && isTimeValid && bookedSlotMatch && (
+                  <div
+                    role="alert"
+                    className="rounded-md bg-light-error-container border border-light-error text-light-on-error-container px-4 py-3 font-body text-body-md flex items-start gap-gutter-sm"
+                  >
+                    <span className="material-symbols-outlined text-title-md mt-0.5 shrink-0" aria-hidden="true">
+                      event_busy
+                    </span>
+                    <span>
+                      Slot unavailable: {bookedSlotMatch.date} at {bookedSlotMatch.time} is already booked (full 1-hour session window blocked). Please choose another time at least 1 hour apart or pick another date.
                     </span>
                   </div>
                 )}
@@ -791,17 +941,14 @@ export function BookingPage({
                     className={`rounded-lg border p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-150 ${
                       selfieStatus === 'verified'
                         ? 'bg-sage-pastel/40 border-light-secondary'
-                        : selfieStatus === 'inappropriate' ||
-                            selfieStatus === 'poor_lighting' ||
-                            selfieStatus === 'not_selfie' ||
-                            selfieStatus === 'error'
+                        : selfieStatus === 'error'
                           ? 'bg-light-error-container/35 border-light-error'
                           : 'bg-light-surface-container-lowest border-light-outline-variant'
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
                       <div className="flex items-center gap-gutter-sm">
-                        {selfiePreview && selfieStatus !== 'inappropriate' ? (
+                        {selfiePreview ? (
                           <img
                             src={selfiePreview}
                             alt="Uploaded selfie preview"
@@ -818,9 +965,9 @@ export function BookingPage({
                         <div className="flex flex-col">
                           <span className="font-title text-title-md text-light-on-surface">
                             {selfieStatus === 'verified'
-                              ? 'Selfie verified in good lighting'
-                              : selfieStatus === 'checking'
-                                ? 'Inspecting selfie lighting & safety…'
+                              ? 'Selfie attached'
+                              : selfieStatus === 'processing'
+                                ? 'Preparing selfie…'
                                 : 'Upload a clear, well-lit selfie'}
                           </span>
                           <span className="font-body text-body-md text-light-on-surface-variant">
@@ -834,7 +981,7 @@ export function BookingPage({
                           ref={fileInputRef}
                           id="selfie-upload"
                           type="file"
-                          accept="image/jpeg,image/png,image/webp"
+                          accept="image/*"
                           onChange={handleSelfieSelect}
                           className="sr-only"
                         />
@@ -847,7 +994,7 @@ export function BookingPage({
                           </span>
                           <span>{selfiePreview ? 'Change Photo' : 'Upload Selfie'}</span>
                         </label>
-                        {selfieStatus !== 'idle' && selfieStatus !== 'checking' && (
+                        {selfieStatus !== 'idle' && selfieStatus !== 'processing' && (
                           <button
                             type="button"
                             onClick={clearSelfie}
@@ -863,17 +1010,8 @@ export function BookingPage({
                     </div>
 
                     <p className="font-label text-label-sm text-light-on-surface-variant">
-                      Safety notice: Uploading inappropriate, explicit, or abusive images is strictly prohibited. Any inappropriate images detected will be logged and reported to the authorities.
+                      Safety notice: Uploading inappropriate, explicit, or abusive images is strictly prohibited. Any inappropriate images found will be reported to the authorities.
                     </p>
-
-                    {selfieStatus === 'checking' && (
-                      <div className="rounded-md bg-light-surface-container px-3.5 py-2.5 font-body text-body-md text-light-on-surface flex items-center gap-gutter-sm">
-                        <span className="material-symbols-outlined text-title-md animate-spin" aria-hidden="true">
-                          progress_activity
-                        </span>
-                        <span>{selfieMessage}</span>
-                      </div>
-                    )}
 
                     {selfieStatus === 'verified' && selfieMessage && (
                       <div className="rounded-md bg-sage-pastel text-light-on-secondary-container px-3.5 py-2.5 font-body text-body-md flex items-center gap-gutter-sm">
@@ -884,36 +1022,15 @@ export function BookingPage({
                       </div>
                     )}
 
-                    {(selfieStatus === 'poor_lighting' ||
-                      selfieStatus === 'not_selfie' ||
-                      selfieStatus === 'error') &&
-                      selfieMessage && (
-                        <div
-                          role="alert"
-                          className="rounded-md bg-light-error-container border border-light-error text-light-on-error-container px-3.5 py-2.5 font-body text-body-md flex items-start gap-gutter-sm"
-                        >
-                          <span className="material-symbols-outlined text-title-md mt-0.5 shrink-0" aria-hidden="true">
-                            warning
-                          </span>
-                          <span>{selfieMessage}</span>
-                        </div>
-                      )}
-
-                    {selfieStatus === 'inappropriate' && selfieMessage && (
+                    {selfieStatus === 'error' && selfieMessage && (
                       <div
                         role="alert"
-                        className="rounded-md bg-light-error-container border-2 border-light-error text-light-on-error-container px-4 py-3 font-body text-body-md flex items-start gap-gutter-sm"
+                        className="rounded-md bg-light-error-container border border-light-error text-light-on-error-container px-3.5 py-2.5 font-body text-body-md flex items-start gap-gutter-sm"
                       >
-                        <span className="material-symbols-outlined text-title-lg mt-0.5 shrink-0" aria-hidden="true">
-                          report
+                        <span className="material-symbols-outlined text-title-md mt-0.5 shrink-0" aria-hidden="true">
+                          warning
                         </span>
-                        <div className="flex flex-col gap-0.5">
-                          <span className="font-semibold">
-                            Inappropriate image detected — Reported to authorities
-                            {incidentId ? ` (${incidentId})` : ''}
-                          </span>
-                          <span>{selfieMessage}</span>
-                        </div>
+                        <span>{selfieMessage}</span>
                       </div>
                     )}
                   </div>
@@ -931,6 +1048,18 @@ export function BookingPage({
                     className="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
                   />
                 </label>
+
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="rounded-md bg-light-error-container border border-light-error text-light-on-error-container px-4 py-3 font-body text-body-md flex items-start gap-gutter-sm"
+                  >
+                    <span className="material-symbols-outlined text-title-md mt-0.5 shrink-0" aria-hidden="true">
+                      error
+                    </span>
+                    <span>{submitError}</span>
+                  </div>
+                )}
               </section>
             </div>
 
@@ -1009,25 +1138,26 @@ export function BookingPage({
                     </span>
                     <span
                       className={`font-body text-body-md text-right ${
-                        selfieStatus === 'verified'
+                        isSelfieAttached
                           ? 'text-light-secondary font-medium'
-                          : selfieStatus === 'inappropriate' ||
-                              selfieStatus === 'poor_lighting' ||
-                              selfieStatus === 'not_selfie' ||
-                              selfieStatus === 'error'
+                          : selfieStatus === 'error'
                             ? 'text-light-error font-medium'
                             : 'text-light-on-surface-variant'
                       }`}
                     >
-                      {selfieStatus === 'verified'
-                        ? 'Verified'
-                        : selfieStatus === 'checking'
-                          ? 'Checking…'
-                          : selfieStatus === 'inappropriate'
-                            ? 'Reported & Blocked'
-                            : selfieStatus === 'poor_lighting' || selfieStatus === 'not_selfie'
-                              ? 'Retake Required'
-                              : 'Required'}
+                      {isSelfieAttached
+                        ? 'Attached'
+                        : selfieStatus === 'processing'
+                          ? 'Processing…'
+                          : 'Required'}
+                    </span>
+                  </div>
+                  <div className="flex items-start justify-between gap-gutter-sm">
+                    <span className="font-label text-label-sm text-light-on-surface-variant">
+                      Sent To
+                    </span>
+                    <span className="font-body text-body-md text-light-on-surface text-right truncate max-w-[200px]">
+                      {DHARA_EMAIL}
                     </span>
                   </div>
                 </div>
@@ -1058,6 +1188,7 @@ export function BookingPage({
                     locked={isSliderLocked}
                     lockReason={lockReason}
                     lockTone={lockTone}
+                    resetKey={sliderResetKey}
                     onComplete={handleConfirm}
                   />
                   <p className="font-label text-label-sm text-light-on-surface-variant text-center">
