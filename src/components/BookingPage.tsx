@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  BOOKING_PLATFORM_FEE,
   CONSULTATION_FEE,
   ConsultationLanguage,
   EARLY_BIRD_LABEL,
@@ -8,6 +9,7 @@ import {
   LANGUAGE_OPTIONS,
   ORIGINAL_FEE,
   TIME_PRESETS,
+  TOTAL_PAYABLE_FEE,
   WARDROBE_OPTIONS,
   WINGED_IMAGES,
   WardrobePreference,
@@ -121,7 +123,9 @@ function buildMailtoHref(conf: BookingConfirmation): string {
     `Wardrobe Preference: ${conf.wardrobe}`,
     `Selfie Attached: ${conf.selfieFileName || 'Yes (attached in booking record)'}`,
     `Goals / Notes: ${conf.goals || 'None provided'}`,
-    `Fee: ${CONSULTATION_FEE} (${EARLY_BIRD_LABEL} — ${ORIGINAL_FEE} waived)`,
+    `Consultation Fee: ${CONSULTATION_FEE} (${EARLY_BIRD_LABEL} — ${ORIGINAL_FEE} waived)`,
+    `Platform Fees: ${BOOKING_PLATFORM_FEE}`,
+    `Total Paid: ${TOTAL_PAYABLE_FEE}`,
   ].join('\n');
 
   return `mailto:${DHARA_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -368,13 +372,14 @@ export function BookingPage({
 
   const handleCopyBookingDetails = async (conf: BookingConfirmation) => {
     const text = [
-      `Winged Consultation Booking (${conf.referenceId})`,
+      'Winged Consultation Booking',
       `To: ${DHARA_EMAIL}`,
       `Client: ${conf.fullName} (${conf.email})`,
       `Date & Time: ${conf.date} · ${conf.time}`,
       `Language: ${conf.language}`,
       `Focus: ${conf.focusAreas.join(', ')}`,
       `Wardrobe: ${conf.wardrobe}`,
+      `Fee: ${CONSULTATION_FEE} + ${BOOKING_PLATFORM_FEE} Platform Fees = ${TOTAL_PAYABLE_FEE} Total (${EARLY_BIRD_LABEL})`,
       `Selfie: ${conf.selfieFileName || 'Attached'}`,
       `Notes: ${conf.goals || 'None'}`,
     ].join('\n');
@@ -526,7 +531,7 @@ export function BookingPage({
                   <span className="line-through text-light-on-surface-variant mr-1.5">
                     {ORIGINAL_FEE}
                   </span>
-                  {CONSULTATION_FEE} ({EARLY_BIRD_LABEL})
+                  {CONSULTATION_FEE} + {BOOKING_PLATFORM_FEE} Platform Fees = <strong>{TOTAL_PAYABLE_FEE}</strong>
                 </span>
               </div>
               {existingConfirmation.goals && (
@@ -1092,7 +1097,7 @@ export function BookingPage({
                       {ORIGINAL_FEE}
                     </span>
                     <span className="font-headline text-headline-md text-light-primary">
-                      {CONSULTATION_FEE}
+                      {TOTAL_PAYABLE_FEE}
                     </span>
                   </div>
                 </header>
@@ -1162,28 +1167,39 @@ export function BookingPage({
                   </div>
                 </div>
 
-                <div className="hidden lg:flex pt-gutter-md border-t border-light-outline-variant items-baseline justify-between">
-                  <div>
-                    <span className="block font-title text-title-md text-light-on-surface">
-                      Consultation Fee
+                <div className="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <div className="flex items-baseline justify-between gap-gutter-sm tabular-nums">
+                    <span className="font-label text-label-sm text-light-on-surface-variant">
+                      Consultation Fee ({EARLY_BIRD_LABEL})
                     </span>
-                    <span className="block font-label text-label-sm text-light-secondary">
-                      {EARLY_BIRD_LABEL}
+                    <span className="font-body text-body-md text-light-on-surface">
+                      <span className="line-through text-light-on-surface-variant mr-1.5">
+                        {ORIGINAL_FEE}
+                      </span>
+                      {CONSULTATION_FEE}
                     </span>
                   </div>
-                  <div className="flex items-baseline gap-2 tabular-nums">
-                    <span className="font-body text-body-md text-light-on-surface-variant line-through">
-                      {ORIGINAL_FEE}
+                  <div className="flex items-baseline justify-between gap-gutter-sm tabular-nums">
+                    <span className="font-label text-label-sm text-light-on-surface-variant">
+                      Platform Fees
+                    </span>
+                    <span className="font-body text-body-md text-light-on-surface">
+                      +{BOOKING_PLATFORM_FEE}
+                    </span>
+                  </div>
+                  <div className="pt-gutter-xs border-t border-light-outline-variant/60 flex items-baseline justify-between gap-gutter-sm tabular-nums">
+                    <span className="font-title text-title-md text-light-on-surface">
+                      Total Payable
                     </span>
                     <span className="font-headline text-headline-md text-light-primary">
-                      {CONSULTATION_FEE}
+                      {TOTAL_PAYABLE_FEE}
                     </span>
                   </div>
                 </div>
 
                 <footer className="flex flex-col gap-gutter-sm">
                   <SlideToPay
-                    amountLabel={CONSULTATION_FEE}
+                    amountLabel={TOTAL_PAYABLE_FEE}
                     originalAmountLabel={ORIGINAL_FEE}
                     locked={isSliderLocked}
                     lockReason={lockReason}

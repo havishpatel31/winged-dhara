@@ -107,7 +107,7 @@ async function dispatchBookingToDhara(booking: StoredBooking): Promise<'resend' 
     `Wardrobe Preference: ${booking.wardrobe}`,
     `Selfie Attached: ${booking.selfieFileName || 'Yes'}`,
     `Goals / Notes: ${booking.goals || 'None provided'}`,
-    `Fee: ₹3,000 (Early Bird Offer — ₹10,000 waived)`,
+    `Fee: ₹3,000 + ₹75 Platform Fees = ₹3,075 Total (Early Bird Offer — ₹10,000 waived)`,
     `Booked At: ${booking.bookedAt}`,
   ].join('\n');
 

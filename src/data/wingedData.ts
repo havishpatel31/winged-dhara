@@ -171,6 +171,8 @@ export const LANGUAGE_OPTIONS: ConsultationLanguage[] = ['English', 'Gujarati', 
 
 export const ORIGINAL_FEE = '₹10,000';
 export const CONSULTATION_FEE = '₹3,000';
+export const BOOKING_PLATFORM_FEE = '₹75';
+export const TOTAL_PAYABLE_FEE = '₹3,075';
 export const EARLY_BIRD_LABEL = 'Early Bird Offer';
 
 export const MIN_IST_MINUTES = 8 * 60; // 08:00 AM IST
